@@ -1,0 +1,18 @@
+[tool.towncrier]
+name = "volto-sph-tips"
+version = "0.1.0"
+directory = "news"
+filename = "CHANGELOG.md"
+title_format = "{name} {version} ({project_date})"
+
+[tool.towncrier.fragment.feature]
+name = "Features"
+
+[tool.towncrier.fragment.bugfix]
+name = "Bug fixes"
+
+[tool.towncrier.fragment.doc]
+name = "Documentation"
+
+[tool.towncrier.fragment.misc]
+name = "Other changes"

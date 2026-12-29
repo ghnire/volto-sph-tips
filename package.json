@@ -1,0 +1,27 @@
+{
+  "name": "@sphnl/volto-sph-tips",
+  "version": "0.1.0",
+  "description": "Reusable Tips block for Plone Volto",
+  "main": "src/index.js",
+  "files": [
+    "src/",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "tips"
+  ],
+  "author": "ghnire",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@plone/volto": "18.7.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0"
+  }
+}
