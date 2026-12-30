@@ -1,3 +1,4 @@
+import './theme/tips.scss';
 import TipsView from './components/Blocks/Tips/TipsView';
 import TipsEdit from './components/Blocks/Tips/TipsEdit';
 

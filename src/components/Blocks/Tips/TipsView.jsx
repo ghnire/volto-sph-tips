@@ -4,12 +4,15 @@ import config from '@plone/volto/registry';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import withQuerystringResults from '@plone/volto/components/manage/Blocks/Listing/withQuerystringResults';
 import { sortTips, getDailyTipIndex } from '../../../helpers/tips';
+import TipsCategoryIcon from './TipsCategoryIcon';
+import UniversalLink from '@plone/volto/components/manage/UniversalLink/UniversalLink';
 
 const TipsView = ({ data = {}, listingItems = [] }) => {
   const Image = config.getComponent({ name: 'Image' }).component;
 
   const showTitle = data.showTitle !== false;
   const showLogo = data.showLogo !== false;
+  const linkHref = data.linkHref?.[0]?.['@id'];
   const sortedTips = sortTips(listingItems);
   const dailyIndex = getDailyTipIndex(sortedTips);
 
@@ -23,55 +26,111 @@ const TipsView = ({ data = {}, listingItems = [] }) => {
 
   const showNavigation = data.showNavigation !== false && sortedTips.length > 1;
 
-  const handleNextTip = () => {
+  const handleNextTip = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
     setOffset((previous) => (previous + 1) % sortedTips.length);
   };
 
   return (
     <div className="block tips">
-      {showTitle && data.widgetTitle && (
-        <h3 className="tips-title">{data.widgetTitle}</h3>
-      )}
+      <div className="tips-card-header">
+        {showTitle &&
+          data.widgetTitle &&
+          (linkHref ? (
+            <UniversalLink href={linkHref} className="tips-header-link">
+              <h3 className="tips-title">{data.widgetTitle}</h3>
+            </UniversalLink>
+          ) : (
+            <h3 className="tips-title">{data.widgetTitle}</h3>
+          ))}
+      </div>
 
-      {showLogo && data.logoUrl && (
-        <div className="tips-logo">
-          <Image
-            item={
-              data.logoImageScales
-                ? {
-                    '@id': data.logoUrl,
-                    image_field: data.logoImageField,
-                    image_scales: data.logoImageScales,
+      <div className="tips-card-body">
+        {showLogo &&
+          data.logoUrl &&
+          (linkHref ? (
+            <UniversalLink href={linkHref} className="tips-logo-link">
+              <div className="tips-logo">
+                <Image
+                  item={
+                    data.logoImageScales
+                      ? {
+                          '@id': data.logoUrl,
+                          image_field: data.logoImageField,
+                          image_scales: data.logoImageScales,
+                        }
+                      : undefined
                   }
-                : undefined
-            }
-            src={
-              data.logoImageScales
-                ? undefined
-                : `${flattenToAppURL(data.logoUrl)}/@@images/image`
-            }
-            alt={data.logoAlt || ''}
-            loading="lazy"
-            responsive
-          />
-        </div>
-      )}
-      {currentTip && (
-        <div className="tips-content">
-          <p className="tips-text">{currentTip.description}</p>
+                  src={
+                    data.logoImageScales
+                      ? undefined
+                      : `${flattenToAppURL(data.logoUrl)}/@@images/image`
+                  }
+                  alt={data.logoAlt || ''}
+                  loading="lazy"
+                  responsive
+                />
+              </div>
+            </UniversalLink>
+          ) : (
+            <div className="tips-logo">
+              <Image
+                item={
+                  data.logoImageScales
+                    ? {
+                        '@id': data.logoUrl,
+                        image_field: data.logoImageField,
+                        image_scales: data.logoImageScales,
+                      }
+                    : undefined
+                }
+                src={
+                  data.logoImageScales
+                    ? undefined
+                    : `${flattenToAppURL(data.logoUrl)}/@@images/image`
+                }
+                alt={data.logoAlt || ''}
+                loading="lazy"
+                responsive
+              />
+            </div>
+          ))}
 
-          {showNavigation && (
-            <button
-              type="button"
-              className="tips-next"
-              onClick={handleNextTip}
-              aria-label="Show next tip"
-            >
-              ›
-            </button>
-          )}
-        </div>
-      )}
+        {currentTip && (
+          <div className="tips-content">
+            {linkHref ? (
+              <UniversalLink href={linkHref} className="tips-message-link">
+                <div className="tips-message">
+                  {data.showCategoryIcon !== false && (
+                    <TipsCategoryIcon category={currentTip.category} />
+                  )}
+                  <p className="tips-text">{currentTip.description}</p>
+                </div>
+              </UniversalLink>
+            ) : (
+              <div className="tips-message">
+                {data.showCategoryIcon !== false && (
+                  <TipsCategoryIcon category={currentTip.category} />
+                )}
+                <p className="tips-text">{currentTip.description}</p>
+              </div>
+            )}
+
+            {showNavigation && (
+              <button
+                type="button"
+                className="tips-next"
+                onClick={handleNextTip}
+                aria-label="Show next tip"
+              >
+                ›
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 };

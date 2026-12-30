@@ -1,0 +1,135 @@
+.block.tips {
+  overflow: hidden;
+  border: 1px solid var(--tips-card-border, #e7e8e9);
+  border-radius: var(--tips-card-radius, 12px);
+  background: var(--tips-card-bg, #fff);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+
+  .tips-card-header {
+    padding: 0.875rem 1.25rem;
+    background: var(--tips-header-bg, #293676);
+    color: var(--tips-header-color, #fff);
+  }
+
+  .tips-title {
+    margin: 0;
+    color: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .tips-card-body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .tips-header-link,
+  .tips-logo-link,
+  .tips-message-link {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+
+    &,
+    &:link,
+    &:visited,
+    &:hover,
+    &:focus {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  .tips-logo {
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .tips-logo img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .tips-content {
+    display: flex;
+    align-items: center;
+    gap: 0.175rem;
+  }
+
+  .tips-message-link {
+    flex: 1;
+  }
+
+  .tips-message {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tips-category-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
+    color: var(--tips-icon-color, currentColor);
+  }
+
+  .tips-text {
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .tips-next {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.5rem;
+    line-height: 1;
+
+    &:hover {
+      background: rgb(0 0 0 / 6%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tips-card-header {
+      padding: 0.75rem 1rem;
+    }
+
+    .tips-card-body {
+      padding: 0.875rem 1rem 1rem;
+    }
+
+    .tips-content,
+    .tips-message {
+      gap: 0.5rem;
+    }
+  }
+}
