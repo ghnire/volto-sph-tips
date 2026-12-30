@@ -1,9 +1,9 @@
 .block.tips {
   overflow: hidden;
-  border: 1px solid var(--tips-card-border, #e7e8e9);
-  border-radius: var(--tips-card-radius, 12px);
+  border: none;
+  border-radius: var(--tips-card-radius, 25px);
   background: var(--tips-card-bg, #fff);
-  box-shadow: 0 2px 10px rgb(0 0 0 / 6%);
+  box-shadow: 0 0 10px 5px var(--listing-box-shadow-color, #e7e8e9);
 
   .tips-card-header {
     padding: 0.875rem 1.25rem;

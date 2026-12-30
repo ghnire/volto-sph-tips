@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+volto-sph-tips 0.1.1 (2026-12-30)
+
+# Bug fixes
+
+- Align the Tips card shadow and border radius with the surrounding
+  site cards while preserving the existing widget layout and behavior. (#3)
+
 volto-sph-tips 0.1.0 (2026-12-30)
 
 # Features

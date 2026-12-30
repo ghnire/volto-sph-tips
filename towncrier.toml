@@ -1,6 +1,6 @@
 [tool.towncrier]
 name = "volto-sph-tips"
-version = "0.1.0"
+version = "0.1.1"
 directory = "news"
 filename = "CHANGELOG.md"
 title_format = "{name} {version} ({project_date})"
