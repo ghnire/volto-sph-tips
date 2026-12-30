@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+volto-sph-tips 0.1.4 (2026-12-30)
+
+# Bug fixes
+
+- Ensure Tips header text remains readable when the Sparknet
+  homepage theme overrides heading colors. (#6)
+
 volto-sph-tips 0.1.3 (2026-12-30)
 
 # Bug fixes
