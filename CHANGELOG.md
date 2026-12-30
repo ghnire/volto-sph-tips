@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+volto-sph-tips 0.1.3 (2026-12-30)
+
+# Bug fixes
+
+- Restore readable Tips header text when the surrounding theme
+  overrides heading colors. (#5)
+
 volto-sph-tips 0.1.2 (2026-12-30)
 
 # Bug fixes
