@@ -6,7 +6,8 @@
   "files": [
     "src/",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "LICENSE.bootstrap-icons"
   ],
   "license": "MIT",
   "keywords": [

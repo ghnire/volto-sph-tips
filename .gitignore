@@ -22,3 +22,6 @@ coverage/
 
 # Operating system
 .DS_Store
+
+# Package archives
+*.tgz
