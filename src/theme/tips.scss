@@ -89,7 +89,9 @@
     min-width: 0;
     flex: 1;
     margin: 0;
-    overflow-wrap: anywhere;
+    hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .tips-next {

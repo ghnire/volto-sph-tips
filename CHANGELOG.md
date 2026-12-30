@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+volto-sph-tips 0.1.2 (2026-12-30)
+
+# Bug fixes
+
+- Prevent automatic word hyphenation in Tips messages to improve
+  readability in narrow cards. (#4)
+
 volto-sph-tips 0.1.1 (2026-12-30)
 
 # Bug fixes
